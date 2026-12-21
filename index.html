@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兴阳反馈</title>
+<style>
+  :root{--bg:#080b12;--text:#eef2fa;--muted:#8d97a8;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    min-height:100vh;overflow:hidden;position:relative;
+  }
+
+  /* 3D 背景 */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% -10%, #16203a 0%, #0b101c 45%, #070a10 100%);}
+  .bg::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 50% at 50% 100%, rgba(107,140,255,.10), transparent 70%);}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;mix-blend-mode:screen;
+    animation:drift 18s ease-in-out infinite;}
+  .b1{width:520px;height:520px;left:-120px;top:-140px;background:radial-gradient(circle,#3b5bff,transparent 70%)}
+  .b2{width:460px;height:460px;right:-120px;top:6%;background:radial-gradient(circle,#7b5cff,transparent 70%);animation-delay:-6s}
+  .b3{width:560px;height:560px;left:18%;bottom:-260px;background:radial-gradient(circle,#22b8d6,transparent 70%);animation-delay:-11s;opacity:.4}
+  @keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(24px,-18px,0) scale(1.06)}}
+  .glass-stage{position:absolute;inset:0;perspective:1200px;display:flex;align-items:center;justify-content:center;}
+  .glass{
+    width:min(64vw,720px);aspect-ratio:1/1;border-radius:50%;
+    transform:rotateX(62deg) rotateZ(-18deg) translateY(-6%);
+    background:
+      radial-gradient(circle at 38% 32%, rgba(255,255,255,.16), rgba(140,170,255,.08) 30%, transparent 62%),
+      conic-gradient(from 210deg, rgba(107,140,255,.28), rgba(167,139,250,.18), rgba(34,184,214,.16), rgba(107,140,255,.28));
+    border:1px solid rgba(160,190,255,.18);
+    box-shadow:0 60px 140px -40px rgba(40,80,220,.55), inset 0 0 90px rgba(120,150,255,.14);
+    filter:blur(.4px);animation:slowSpin 40s linear infinite;
+  }
+  .glass::before{content:"";position:absolute;inset:12%;border-radius:50%;border:1px solid rgba(180,205,255,.16);
+    box-shadow:inset 0 0 50px rgba(107,140,255,.12);}
+  .glass::after{content:"";position:absolute;inset:28%;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, rgba(200,220,255,.20), transparent 60%);
+    border:1px solid rgba(200,220,255,.10);}
+  @keyframes slowSpin{to{transform:rotateX(62deg) rotateZ(342deg) translateY(-6%)}}
+
+  /* 页面 */
+  .wrap{position:relative;z-index:1;width:100%;max-width:940px;margin:0 auto;
+    padding:26px 20px 32px;height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+  header{text-align:center;margin-bottom:20px;flex-shrink:0}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);border:1px solid rgba(255,255,255,.09);
+    background:rgba(255,255,255,.035);padding:6px 14px;border-radius:999px;
+    backdrop-filter:blur(10px);margin-bottom:14px;}
+  .badge i{width:5px;height:5px;border-radius:50%;background:#7fe7ff;box-shadow:0 0 10px #7fe7ff;
+    animation:blink 2.4s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.3}}
+  h1{font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-.01em;
+    background:linear-gradient(135deg,#ffffff,#b7c8ff 55%,#e3d6ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px;}
+  header p{color:var(--muted);font-size:13.5px;line-height:1.7}
+
+  .card{position:relative;flex:1;min-height:0;border-radius:22px;padding:9px;
+    background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);
+    box-shadow:0 40px 100px -30px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08);
+    display:flex;flex-direction:column;overflow:hidden;}
+  .card::before{content:"";position:absolute;top:0;left:20%;right:20%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(160,190,255,.75),transparent);
+    pointer-events:none;z-index:4;}
+
+  /* 圆角外壳 */
+  .frame-shell{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;
+    background:#fff;isolation:isolate;}
+  .frame-clip{position:absolute;top:0;left:0;width:calc(100% + 20px);height:calc(100% + 74px);
+    overflow:hidden;border-radius:14px;}
+  .frame-clip iframe{display:block;width:100%;height:100%;border:0;transform:translate(-1px,-1px);}
+
+  /* 恐龙覆盖层 */
+  .dino-overlay{position:absolute;inset:0;z-index:999;display:none;border-radius:14px;overflow:hidden;
+    background:#0b101c;}
+  .dino-overlay.show{display:block;}
+  .dino-overlay iframe{position:absolute;width:100%;height:100%;z-index:999;border:0;}
+
+  /* 手动切换按钮 */
+  .toggle-dino{position:fixed;right:18px;bottom:18px;z-index:1000;padding:8px 14px;border-radius:999px;
+    border:1px solid rgba(150,180,255,.3);background:rgba(91,140,255,.14);color:#cfe0ff;
+    font-size:12px;cursor:pointer;backdrop-filter:blur(10px);transition:.25s;}
+  .toggle-dino:hover{background:rgba(91,140,255,.26);border-color:rgba(150,180,255,.55);transform:translateY(-1px)}
+
+  footer{text-align:center;margin-top:16px;color:var(--muted);font-size:12px;flex-shrink:0;}
+  footer span{color:#a9c0ff}
+
+  @media (max-width:640px){
+    .wrap{padding:16px 12px 22px}
+    .card{border-radius:18px;padding:7px}
+    .frame-shell,.frame-clip,.dino-overlay{border-radius:12px}
+    .frame-clip{width:calc(100% + 18px);height:calc(100% + 64px)}
+    .toggle-dino{right:12px;bottom:12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="glass-stage"><div class="glass"></div></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="badge"><i></i>Xingyang Feedback</div>
+    <h1>兴阳反馈</h1>
+    <p>你的每一条建议，兴阳都会认真阅读。</p>
+  </header>
+
+  <main class="card">
+    <div class="frame-shell">
+      <div class="frame-clip">
+        <iframe id="idy_frame" src="https://wj.qq.com/s2/29134771/8la1/" frameborder="0"
+          allowfullscreen
+          sandbox="allow-same-origin allow-scripts allow-modals allow-downloads allow-forms allow-popups">
+        </iframe>
+      </div>
+
+      <!-- 提交后：小恐龙 -->
+      <div class="dino-overlay" id="dinoOverlay">
+        <iframe src="https://chromedino.com/embed/" frameborder="0" scrolling="no"
+          width="100%" height="100%" loading="lazy"></iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer>由 <span>fankui.xingyang.dpdns.org</span> 提供 · 问卷由腾讯问卷托管</footer>
+</div>
+
+<button class="toggle-dino" id="toggleDino">🎮 玩小恐龙</button>
+
+<script>
+(function(){
+  var overlay = document.getElementById('dinoOverlay');
+  var toggle = document.getElementById('toggleDino');
+  var iframe = document.getElementById('idy_frame');
+  var done = false;
+
+  function showDino(){
+    if(done) return;
+    done = true;
+    overlay.classList.add('show');
+    toggle.textContent = '↩ 返回问卷';
+    try{ window.parent.postMessage({type:'xingyang-feedback-submitted'}, '*'); }catch(e){}
+  }
+  function hideDino(){
+    done = false;
+    overlay.classList.remove('show');
+    toggle.textContent = '🎮 玩小恐龙';
+  }
+
+  // 手动切换：自动检测不可靠，留个明确出口
+  toggle.addEventListener('click', function(){
+    overlay.classList.contains('show') ? hideDino() : showDino();
+  });
+
+  // 尝试自动检测提交（跨域多数会失败，成功当彩蛋）
+  var DONE_URL = /wj\.qq\.com\/.*(done|success|finish|result)/i;
+  var DONE_TEXT = ['感谢填写','提交成功','感谢您的填写','感谢参与','问卷已提交','感谢你的填写'];
+  var lastHref = '';
+  var timer = setInterval(function(){
+    try{
+      var href = iframe.contentWindow.location.href;
+      if(href && href !== lastHref){
+        lastHref = href;
+        if(DONE_URL.test(href)){ showDino(); clearInterval(timer); }
+      }
+    }catch(e){}
+  }, 900);
+
+  iframe.addEventListener('load', function(){
+    try{
+      var doc = iframe.contentDocument || iframe.contentWindow.document;
+      if(doc && doc.body){
+        var text = doc.body.innerText || '';
+        if(DONE_TEXT.some(function(t){return text.indexOf(t) > -1;})) showDino();
+      }
+    }catch(e){}
+  });
+
+  window.addEventListener('message', function(ev){
+    if(ev.origin !== 'https://wj.qq.com') return;
+    var d = ev.data;
+    if(typeof d === 'string' && /success|done|finish|submit/i.test(d)) showDino();
+    else if(d && typeof d === 'object' && /success|done|finish|submit/i.test(String(d.type||d.event||d.status||''))) showDino();
+  });
+})();
+</script>
+</body>
+</html>
